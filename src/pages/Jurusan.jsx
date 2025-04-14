@@ -23,10 +23,10 @@ const imageListCard = {
     akl: "/jurusan/akl.png",
     dpb: "/jurusan/dpb.png",
     mp: "/jurusan/mp.png",
-    pms:"/jurusan/pms.png",
+    pms: "/jurusan/pms.png",
     rpl: "/jurusan/rpl.png",
     tjkt: "/jurusan/tjkt.png",
-    
+
 }
 export default function Jurusan() {
     return (
@@ -75,13 +75,13 @@ export default function Jurusan() {
                 </div>
 
             </section>
-            <footer className='py-[3vh] bg-BD-600 flex justify-around mt-[10vh]'> 
-                    <div className="flex gap-[1vw] font">
-                        <p>Beranda</p>
-                        <p>Jurusan</p>
-                        <p>Dokumentasi</p>
-                        <p>Tentang Kita</p>
-                    </div>
+            <footer className='py-[3vh] bg-prim flex justify-around mt-[10vh]'>
+                <div className="flex gap-[1vw] font">
+                    <p>Beranda</p>
+                    <p>Jurusan</p>
+                    <p>Dokumentasi</p>
+                    <p>Tentang Kita</p>
+                </div>
                 <p>© 2025 SMKN 2 Purwakarta. All rights reserved.</p>
             </footer>
         </>
@@ -95,7 +95,7 @@ function Kotak({ tittle, color, children }) {
             {/* GARIS */}
             <div className={`w-[2%] h-[100%] z-30`} style={{ backgroundColor: color }}></div>
 
-            <div className='w-[35vw] bg-BD-200 flex relative z-0'>
+            <div className='w-[35vw] bg-prim flex relative z-0'>
                 {
                     /* Background dengan opacity 10% */
                 }

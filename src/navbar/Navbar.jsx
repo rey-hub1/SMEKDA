@@ -36,11 +36,11 @@ export default function Navbar({ version }) {
         ? 'absolute bg-transparent ' // Versi 1
         : 'bg-white text-black'; // Versi 2
     const textClass = version === 'transparent'
-        ? ' text-BD-50 hover:text-BD-200' // Versi 1
-        : ' text-BD-950 hover:text-BD-700'; // Versi 2
+        ? ' text-back hover:text-prim' // Versi 1
+        : ' text-tex hover:text-prim'; // Versi 2
     const afterClass = version === 'transparent'
-        ? ' after:bg-BD-50 hover:after:bg-BD-200 hover:after:opacity-40' // Versi 1
-        : 'after:bg-BD-900 hover:after:bg-BD-700'; // Versi 2
+        ? ' after:bg-back hover:after:bg-prim hover:after:opacity-40' // Versi 1
+        : 'after:bg-tex hover:after:bg-prim'; // Versi 2
 
     return (
         <Disclosure as="nav" className={`text-sm w-[100vw] font-medium ${navbarClass} z-40`}>

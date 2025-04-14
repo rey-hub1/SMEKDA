@@ -2,24 +2,18 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* @custom-variant dark (&:is(.dark *)); */
 
 @theme {
-  --color-BD-50: #f4f8f9;
-  --color-BD-100: #ebf2f4;
-  --color-BD-200: #dbe7ea;
-  --color-BD-300: #c5d6dc;
-  --color-BD-400: #acc2cd;
-  --color-BD-500: #97aebd;
-  --color-BD-600: #778fa5;
-  --color-BD-700: #6d8195;
-  --color-BD-800: #5a6a79;
-  --color-BD-900: #4c5863;
-  --color-BD-950: #2d3439;
+  --color-tex: #0c0d0d;
+  --color-back: #fcfcfd;
+  --color-prim: #608da6;
+  --color-sec: #94bbd1;
+  --color-acc: #fcfcfd;
 }
 
 #root {
-  color: var(--color-BD-950);
+  color: var(--color-tex);
   font-family: 'Noto Sans', sans-serif;
 }
 

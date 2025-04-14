@@ -1,6 +1,7 @@
+// eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-export default function TextAnimateKata({ classname, children = "Lorem ipsumdwawd dolor sit amet consectetur, adipisicing elit. Tempora, fuga ipsum et quod atque maxime quibusdam? Veritatis rerum maiores tenetur possimus quae odit itaque ipsam nemo neque. Soluta, nihil laudantium!" }) {
+export default function TextAnimatedKata({ classname, children = "Lorem ipsumdwawd dolor sit amet consectetur, adipisicing elit. Tempora, fuga ipsum et quod atque maxime quibusdam? Veritatis rerum maiores tenetur possimus quae odit itaque ipsam nemo neque. Soluta, nihil laudantium!" }) {
     return (
         <div className={classname}>
             {/* <div className="h-screen"></div> */}

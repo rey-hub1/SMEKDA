@@ -5,7 +5,8 @@ import { PrimButton, SecButton } from "../components/Button";
 import { MdMail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
 import Navbar from "../navbar/Navbar";
-import TextAnimateKata from "@/utils/textAnimateKata";
+import TAK from "@/utils/TextAnimatedKata";
+import TAH from "@/utils/TextAnimatedHuruf";
 
 
 export default function Home() {
@@ -53,9 +54,17 @@ export default function Home() {
             <section className="h-screen pt-[30vh] px-[6vw]">
                 <div className="flex justify-between items-center">
                     <div className="w-[40%]">
-                        <TextAnimateKata classname="text-BD-300" >Kenapa Harus </TextAnimateKata>
-                        <h4 className="text-4xl font-bold" >Kenapa Harus <br />Memilih <span className="text-BD-600">SMK?</span></h4>
-                        <p className="mt-[1vh] mb-2">SMK bukan sekadar sekolah — ini langkah awal menuju dunia kerja dan dunia nyata. Di SMK, kamu gak cuma belajar teori, tapi juga praktik langsung sesuai jurusan. Dengan program keahlian yang disesuaikan kebutuhan industri, kamu bisa siap kerja, kuliah, atau bahkan wirausaha setelah lulus.</p>
+                        <h4 className="text-4xl font-bold">
+                            <TAH  >Kenapa Harus </TAH>
+                            <div className="flex mt-1">
+
+                                <TAH  >Memilih</TAH>
+                                <TAH className=" text-BD-600" >SMK?</TAH>
+                            </div>
+                        </h4>
+                        <p className="mt-[1vh] mb-2">
+                            <TAK >SMK bukan sekadar sekolah — ini langkah awal menuju dunia kerja dan dunia nyata. Di SMK, kamu gak cuma belajar teori, tapi juga praktik langsung sesuai jurusan. Dengan program keahlian yang disesuaikan kebutuhan industri, kamu bisa siap kerja, kuliah, atau bahkan wirausaha setelah lulus.</TAK>
+                        </p>
                         <PrimButton onClick={() => { }}>Learn More</PrimButton>
                     </div>
                     <div className="flex h-[50vh] ">

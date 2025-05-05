@@ -7,6 +7,10 @@ import { useEffect, useState } from 'react';
 import { BarLoader } from 'react-spinners';
 import { } from "module";
 import NotFound from "./pages/NotFound";
+import Footer from "./bar/Footer";
+import JurusanTKJ from './pages/Jurusan/JurusanTKJ';
+import JurusanRPL from './pages/Jurusan/JurusanRPL';
+
 function App() {
   const location = useLocation();
   const [loading, setLoading] = useState(false);
@@ -38,9 +42,13 @@ function App() {
             <Routes location={location} key={location.key}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
-              <Route path="/jurusan" element={<Jurusan />} />
+              <Route path="/jurusan" element={<Jurusan />}> 
+                <Route path="rpl" element={<JurusanRPL />} />
+                <Route path="tkj" element={<JurusanTKJ />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <Footer />
           </>
       }
     </div>

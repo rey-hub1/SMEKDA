@@ -1,7 +1,9 @@
 // src/pages/NotFound.js
 import React from 'react';
-import Navbar from '../navbar/Navbar';
+import Navbar from '../bar/Navbar';
 import { Card, CardContent } from "@/components/ui/card"
+// eslint-disable-next-line no-unused-vars
+import { motion } from "motion/react"
 import {
     Carousel,
     CarouselContent,
@@ -35,13 +37,13 @@ export default function Jurusan() {
             <img src="/JurusanTop.png" alt="" />
             <section className=" px-[6vw] mt-[4vh]">
                 <h3 className='text-3xl font-bold'>Jurusan</h3>
-                <div className="grid grid-cols-2 gap-1 mt-[2vh]">
-                    <Kotak tittle="rpl" color="#4C96CE" >Rekayasa Perangkat Lunak (RPL) adalah bidang ilmu yang mempelajari cara mengembangkan perangkat lunak, termasuk perancangan, pembuatan, pemeliharaan, dan manajemen kualitasnya</Kotak>
-                    <Kotak tittle="tjkt" color="#83549A" >Teknik Komputer dan Jaringan, sebuah jurusan di SMK yang mempelajari tentang komputer, jaringan, hardware, software, dan berbagai aspek IT terkait.</Kotak>
-                    <Kotak tittle="pms" color="#26A55B" >Jurusan Pemasaran membekali siswa dengan keterampilan di bidang penjualan, promosi, pelayanan konsumen, hingga digital marketing. Lulusan siap terjun ke dunia usaha maupun industri, serta memiliki bekal untuk menjadi wirausaha mandiri yang kompeten.</Kotak>
-                    <Kotak tittle="mp" color="#C0A432" >Jurusan ini membekali siswa dengan keterampilan administrasi perkantoran, pengelolaan dokumen, layanan publik, serta penggunaan teknologi perkantoran modern. Lulusan dipersiapkan untuk menjadi tenaga administrasi yang terampil, cekatan, dan siap bersaing di dunia kerja.</Kotak>
-                    <Kotak tittle="akl" color="#ED55AB" >Jurusan AKL mengajarkan siswa tentang pencatatan transaksi keuangan, penyusunan laporan keuangan, perpajakan, dan pengelolaan keuangan lembaga. Lulusan siap bekerja di bidang akuntansi, administrasi keuangan, maupun melanjutkan ke jenjang pendidikan yang lebih tinggi.</Kotak>
-                    <Kotak tittle="dpb" color="#D23636" >Jurusan ini fokus pada penguasaan teknik desain, pembuatan pola, dan produksi busana dengan sentuhan kreativitas dan tren fashion terkini. Siswa dilatih menjadi desainer, penjahit profesional, atau wirausahawan di bidang industri fashion yang kompetitif.</Kotak>
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8  mt-[2vh]">
+                    <Kotak tittle="rpl" color="#4C96CE" >Rekayasa Perangkat Lunak</Kotak>
+                    <Kotak tittle="tjkt" color="#83549A" >Teknik Komputer dan Jaringan</Kotak>
+                    <Kotak tittle="pms" color="#26A55B" >Pemasaran</Kotak>
+                    <Kotak tittle="mp" color="#C0A432" >Manajemen Pemasaran</Kotak>
+                    <Kotak tittle="akl" color="#ED55AB" >Akuntansi dan Keuangan Lembaga</Kotak>
+                    <Kotak tittle="dpb" color="#D23636" >Design Permodelan Busana</Kotak>
                 </div>
 
             </section>
@@ -91,29 +93,30 @@ export default function Jurusan() {
 function Kotak({ tittle, color, children }) {
     const img = imageListCard[tittle];
     return (
-        <div className='flex w-fit'>
-            {/* GARIS */}
-            <div className={`w-[2%] h-[100%] z-30`} style={{ backgroundColor: color }}></div>
 
-            <div className='w-[35vw] bg-prim flex relative z-0'>
+        <motion.div whileHover={{ scale: 1.01 }}
+            transition={{ type: "spring", stiffness: 100 }} className='flex w-full h-full aspect-video md:aspect-square cursor-pointer'>
+            {/* GARIS */}
+            <div className={`w-[%] h-[100%] z-30`} style={{ backgroundColor: color }}></div>
+
+            <div className='w-full h-full group bg-[#97AEBD] hover:bg-prim transition flex relative z-0'>
                 {
                     /* Background dengan opacity 10% */
                 }
-                <div className='absolute inset-0' style={{
+                <div className='absolute inset-0 opacity-10 group-hover:opacity-20' style={{
                     backgroundImage: `url("${img}")`,
                     backgroundSize: 'cover',
                     // Agar gambar menutupi area dengan benar
                     backgroundPosition: 'center',
-                    opacity: 0.1 // Gambar menjadi 10% transparan
+                    // opacity: 0.1 // Gambar menjadi 10% transparan
 
                 }} />
                 {
                     /* Konten Teks */
                 }
-                <div className='p-2 relative'>
-                    <h6 className='text-xl font-semibold uppercase'>{tittle}</h6>
-                    <p>{children}</p>
+                <div className='relative w-full flex justify-center items-center px-[6%]'>
+                    <h6 className='text-base lg:text-xl leading-4.5 font-semibold uppercase text-center cursor-pointer'>{children}</h6>
                 </div>
             </div>
-        </div>);
+        </motion.div>);
 }

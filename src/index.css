@@ -3,13 +3,27 @@
 @import "tw-animate-css";
 
 /* @custom-variant dark (&:is(.dark *)); */
+::-webkit-scrollbar {
+  display: none;
+}
 
+body {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none;    /* Firefox */
+}
 @theme {
   --color-tex: #0c0d0d;
+  --color-tex-hover: #242525;
   --color-back: #fcfcfd;
+  --color-back-hover: #e3e3e4;
+
   --color-prim: #608da6;
   --color-sec: #94bbd1;
   --color-acc: #fcfcfd;
+}
+
+.px-display {
+  @apply px-[4vw] md:px-[5vw] lg:px-[6vw] 
 }
 
 #root {

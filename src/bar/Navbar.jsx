@@ -28,7 +28,7 @@ const menuVariants = {
 
 
 
-export default function Navbar({ version }) {
+export default function Navbar({ version, className }) {
     const location = useLocation();
 
     // Tentukan kelas navbar berdasarkan versi
@@ -36,14 +36,14 @@ export default function Navbar({ version }) {
         ? 'absolute bg-transparent ' // Versi 1
         : 'bg-white text-black'; // Versi 2
     const textClass = version === 'transparent'
-        ? ' text-back hover:text-prim' // Versi 1
-        : ' text-tex hover:text-prim'; // Versi 2
+        ? ' text-back hover:text-back-hover' // Versi 1
+        : ' text-tex hover:text-tex-hover'; // Versi 2
     const afterClass = version === 'transparent'
-        ? ' after:bg-back hover:after:bg-prim hover:after:opacity-40' // Versi 1
-        : 'after:bg-tex hover:after:bg-prim'; // Versi 2
+        ? ' after:bg-back hover:after:bg-prim hover:after:opacity-30' // Versi 1
+        : 'after:bg-tex hover:after:bg-tex-hover'; // Versi 2
 
     return (
-        <Disclosure as="nav" className={`text-sm w-[100vw] font-medium ${navbarClass} z-40`}>
+        <Disclosure as="nav" className={`text-sm w-[100vw] font-medium ${navbarClass} z-40 ${className}`}>
             <div className="mx-auto px-0 md:px-[8vw] lg:px-[8vw]">
                 <div className="relative flex h-16 items-center justify-between ">
                     {/* Mobile Menu Button */}

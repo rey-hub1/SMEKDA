@@ -1,4 +1,4 @@
-import Navbar from "../navbar/Navbar";
+import Navbar from "../bar/Navbar";
 
 // About.jsx
 export default function About() {

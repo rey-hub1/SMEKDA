@@ -1,30 +1,40 @@
-export function PrimButton({ children, onClick }) {
+// eslint-disable-next-line no-unused-vars
+import { motion } from "motion/react";
+
+const hoverLift = {
+    whileHover : { y: -2 }, transition : { duration: 0.15 }
+}
+export function PrimButton({ children, onClick, classname = "" }) {
     return (
-        <button
+        <motion.button
             onClick={onClick}
-            className="bg-prim text-back py-2 px-5 rounded-md hover:bg-prim hover:text-tex font-medium transition"
+            {...hoverLift}
+            // animation={hoverLift}
+            className={`${classname} bg-prim text-back py-2 px-5 rounded-md hover:bg-prim hover:text-back font-medium transition duration-100 shadow-md hover:shadow-lg`}
         >
             {children}
-        </button>
+        </motion.button>
     )
 }
-export function SecButton({ children, onClick }) {
+export function SecButton({ children, onClick, classname = "" }) {
     return (
-        <button
+        <motion.button
+            {...hoverLift}
             onClick={onClick}
-            className="bg-sec text-tex py-2 px-5 rounded-md hover:bg-prim  hover:text-tex font-medium transition"
+            className={`${classname}bg-sec text-tex py-2 px-5 rounded-md hover:bg-prim  hover:text-tex font-medium transition duration-100 shadow-md hover:shadow-lg`}
         >
             {children}
-        </button>
+        </motion.button>
     )
 }
-export function OutButton({ children, onClick }) {
+export function OutButton({ children, onClick, classname = "" }) {
     return (
-        <button
+        <motion.button
+            {...hoverLift}
             onClick={onClick}
-            className="border-back border text-back py-2 px-5 rounded-md hover:bg-sec  hover:text- font-medium transition"
+            className={`${classname} border-back border text-back py-2 px-5 rounded-md hover:bg-back  hover:text-tex font-medium transition duration-300 delay-75 shadow-md hover:shadow-lg`}
         >
             {children}
-        </button>
+        </motion.button>
     )
 }

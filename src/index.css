@@ -23,7 +23,7 @@ body {
 }
 
 .px-display {
-  @apply px-[4vw] md:px-[5vw] lg:px-[6vw] 
+  @apply px-[4vw] md:px-[5vw] lg:px-[6vw] w-full max-w-[1736px] mx-auto
 }
 
 #root {

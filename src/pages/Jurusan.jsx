@@ -11,6 +11,7 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/components/ui/carousel"
+import { Link } from 'react-router-dom';
 
 const imageListCorou = [
     "/jurusan/corousel/1.png",
@@ -28,17 +29,23 @@ const imageListCard = {
     pms: "/jurusan/pms.png",
     rpl: "/jurusan/rpl.png",
     tjkt: "/jurusan/tjkt.png",
-
 }
+const LinkCardList = Object.fromEntries(
+    Object.entries(imageListCard).map(([key, value]) => [
+        key,
+        value.slice(0, -4) // Menghapus 4 karakter terakhir (.png)
+    ])
+);
+
 export default function Jurusan() {
     return (
         <>
             <Navbar version="transparen" />
             <img src="/JurusanTop.png" alt="" />
-            <section className=" px-[6vw] mt-[4vh]">
+            <section className=" px-display mt-[4vh]">
                 <h3 className='text-3xl font-bold'>Jurusan</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8  mt-[2vh]">
-                    <Kotak tittle="rpl" color="#4C96CE" >Rekayasa Perangkat Lunak</Kotak>
+                    <Kotak to={LinkCardList[1]} tittle="rpl" color="#4C96CE" >Rekayasa Perangkat Lunak</Kotak>
                     <Kotak tittle="tjkt" color="#83549A" >Teknik Komputer dan Jaringan</Kotak>
                     <Kotak tittle="pms" color="#26A55B" >Pemasaran</Kotak>
                     <Kotak tittle="mp" color="#C0A432" >Manajemen Pemasaran</Kotak>
@@ -47,7 +54,7 @@ export default function Jurusan() {
                 </div>
 
             </section>
-            <section className=' px-[6vw] mt-[10vh]'>
+            <section className=' px-display mt-[10vh]'>
                 <h4 className='text-3xl font-bold' >Projek Siswa</h4>
                 <div className='flex justify-center mt-[4vh]'>
 
@@ -90,33 +97,35 @@ export default function Jurusan() {
     );
 }
 
-function Kotak({ tittle, color, children }) {
+function Kotak({ tittle, color, children ,to }) {
     const img = imageListCard[tittle];
     return (
+        <Link to={to || `/jurusan/${tittle}`} >
+            <motion.div whileHover={{ scale: 1.01 }}
+                transition={{ type: "spring", stiffness: 100 }} className='flex w-full h-full aspect-video md:aspect-square cursor-pointer'>
+                {/* GARIS */}
+                <div className={`w-[%] h-[100%] z-30`} style={{ backgroundColor: color }}></div>
 
-        <motion.div whileHover={{ scale: 1.01 }}
-            transition={{ type: "spring", stiffness: 100 }} className='flex w-full h-full aspect-video md:aspect-square cursor-pointer'>
-            {/* GARIS */}
-            <div className={`w-[%] h-[100%] z-30`} style={{ backgroundColor: color }}></div>
+                <div className='w-full h-full group bg-[#97AEBD] hover:bg-prim transition flex relative z-0'>
+                    {
+                        /* Background dengan opacity 10% */
+                    }
+                    <div className='absolute inset-0 opacity-10 group-hover:opacity-20' style={{
+                        backgroundImage: `url("${img}")`,
+                        backgroundSize: 'cover',
+                        // Agar gambar menutupi area dengan benar
+                        backgroundPosition: 'center',
+                        // opacity: 0.1 // Gambar menjadi 10% transparan
 
-            <div className='w-full h-full group bg-[#97AEBD] hover:bg-prim transition flex relative z-0'>
-                {
-                    /* Background dengan opacity 10% */
-                }
-                <div className='absolute inset-0 opacity-10 group-hover:opacity-20' style={{
-                    backgroundImage: `url("${img}")`,
-                    backgroundSize: 'cover',
-                    // Agar gambar menutupi area dengan benar
-                    backgroundPosition: 'center',
-                    // opacity: 0.1 // Gambar menjadi 10% transparan
-
-                }} />
-                {
-                    /* Konten Teks */
-                }
-                <div className='relative w-full flex justify-center items-center px-[6%]'>
-                    <h6 className='text-base lg:text-xl leading-4.5 font-semibold uppercase text-center cursor-pointer'>{children}</h6>
+                    }} />
+                    {
+                        /* Konten Teks */
+                    }
+                    <div className='relative w-full flex justify-center items-center px-[6%]'>
+                        <h6 className='text-base lg:text-xl leading-4.5 font-semibold uppercase text-center cursor-pointer'>{children}</h6>
+                    </div>
                 </div>
-            </div>
-        </motion.div>);
+            </motion.div>
+        </Link>
+    );
 }

@@ -39,7 +39,7 @@ export default function Home() {
 
 function Section1() {
     return (
-        <section className="relative px-display bg-back w-[100vw] 
+        <section className="relative bg-back w-[100vw] 
         bg-[url('/home/HomeHeroHP.png')] lg:bg-[url('/home/HomeHero1.png')] bg-cover bg-center md:max-lg:pt-[4vh] lg:h-[85vh] xl:h-[85vh]">
             <div className="flex lg:justify-center gap-10 items-end h-full lg:text-back ">
                 <img className="hidden lg:block  h-[clamp(400px,69vh,500rem)]" src="/home/HomeHeroAfgan.png" alt="" />

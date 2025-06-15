@@ -42,10 +42,10 @@ function App() {
             <Routes location={location} key={location.key}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
-              <Route path="/jurusan" element={<Jurusan />}> 
-                <Route path="rpl" element={<JurusanRPL />} />
-                <Route path="tkj" element={<JurusanTKJ />} />
-              </Route>
+              <Route path="/jurusan" element={<Jurusan />} />
+              <Route path="/jurusan/rpl" element={<JurusanRPL />} />
+              <Route path="/jurusan/tkj" element={<JurusanTKJ />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
             <Footer />
